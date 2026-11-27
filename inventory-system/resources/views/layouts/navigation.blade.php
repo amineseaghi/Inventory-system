@@ -15,6 +15,12 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('admin.addCategory')" :active="request()->routeIs('admin.addCategory')">
+                        {{ __('Add Category') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('admin.viewcategory')" :active="request()->routeIs('admin.viewcategory')">
+                        {{ __('View Category') }}
+                    </x-nav-link>
                 </div>
             </div>
 
