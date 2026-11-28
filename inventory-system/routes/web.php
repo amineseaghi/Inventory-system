@@ -17,6 +17,11 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/addCategory', [AdminController::class, 'addCategory'])->name('admin.addCategory');
     Route::post('/addCategory', [AdminController::class, 'postAddCategory'])->name('admin.postaddcategory');
     Route::get('/viewcategory', [AdminController::class, 'viewCategory'])->name('admin.viewcategory');
+    Route::get('/deletecategory/{id}', [AdminController::class, 'deleteCategory'])->name('admin.deletecategory');
+    Route::get('/updatecategory/{id}', [AdminController::class, 'updateCategory'])->name('admin.updatecategory');
+    
+
+
 });
 
 Route::middleware('auth')->group(function () {

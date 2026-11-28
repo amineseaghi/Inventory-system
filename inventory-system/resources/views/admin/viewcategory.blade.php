@@ -14,6 +14,7 @@
                             <tr>
                             <th scope="col">Category ID</th>
                             <th scope="col">Category Name</th>
+                            <th scope="col">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -21,6 +22,15 @@
                             <tr>
                             <th scope="row">{{$category->id}}</th>
                             <td>{{$category->category_name}}</td>
+                            <td>
+                                <a
+                                href={{route('admin.deletecategory', $category->id)}}
+                                class="btn btn-danger"
+                                onclick="retrun confirm('Are you sure ?')">Delete</a>
+                                <a
+                                href={{route('admin.updatecategory', $category->id)}}
+                                class="btn btn-success">Update</a>
+                            </td>
                             </tr>
                             @endforeach
                         </tbody>
