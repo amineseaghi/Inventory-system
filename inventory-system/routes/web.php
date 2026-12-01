@@ -19,8 +19,14 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/viewcategory', [AdminController::class, 'viewCategory'])->name('admin.viewcategory');
     Route::get('/deletecategory/{id}', [AdminController::class, 'deleteCategory'])->name('admin.deletecategory');
     Route::get('/updatecategory/{id}', [AdminController::class, 'updateCategory'])->name('admin.updatecategory');
-    
-
+    Route::post('/postupdatecategory/{id}', [AdminController::class, 'postUpdateCategory'])->name('admin.postupdatecategory');
+    Route::get('/addsupplier', [AdminController::class, 'addSupplier'])->name('admin.addsupplier');
+    Route::post('/addsupplier', [AdminController::class, 'postAddSupplier'])->name('admin.postaddsupplier');
+    Route::get('/viewsupplier', [AdminController::class, 'viewSupplier'])->name('admin.viewsupplier');
+    Route::get('/deletesupplier/{id}', [AdminController::class, 'deleteSupplier'])->name('admin.deletesupplier');
+    Route::get('/updatesupplier/{id}', [AdminController::class, 'updateSupplier'])->name('admin.updatesupplier');
+    Route::post('/postupdatesupplier/{id}', [AdminController::class, 'postUpdateSupplier'])->name('admin.postupdatesupplier');
+    Route::get('/addproduct', [AdminController::class, 'addProduct'])->name('admin.addproduct');
 
 });
 
