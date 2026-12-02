@@ -12,14 +12,40 @@
                     <form action="{{route('admin.postaddsupplier')}}" method="POST">
                         @csrf
                         <div class="form-group">
-                            <label for="exampleInputEmail1">Supplier Name</label>
-                            <input type="text" class="form-control" name="supplier_name" placeholder="Enter Supplier Name">
+                            <label for="exampleInputPassword1">Product Image</label>
+                            <input type="file" class="form-control" id="exampleInputPassword1" name="product_image">
                         </div>
                         <div class="form-group">
-                            <label for="exampleInputPassword1">Contact Info</label>
-                            <input type="text" class="form-control" id="exampleInputPassword1" name="supplier_contact" placeholder="Enter Supplier Contact Info">
+                            <label for="exampleInputEmail1">Product Name</label>
+                            <input type="text" class="form-control" name="product_name" placeholder="Enter Product Name">
                         </div>
-                        <button type="submit" class="btn btn-primary">Add Supplier</button>
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Product Quantity</label>
+                            <input type="number" min="1" class="form-control" id="exampleInputPassword1" name="product_quantity" placeholder="Enter Quantity">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Product Price</label>
+                            <input type="number" min="0" class="form-control" id="exampleInputPassword1" name="product_price" placeholder="Enter Price">
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Category</label>
+                            <select name="category_name">
+                                @foreach ($categories as $category)
+                                <option>{{$category->category_name}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Suppliers</label>
+                            <select name="supplier_name">
+                                @foreach ($suppliers as $supplier)
+                                <option>{{$supplier->supplier_name}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Add Product</button>
                     </form>
                 </div>
             </div>

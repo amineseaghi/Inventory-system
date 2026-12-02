@@ -95,6 +95,8 @@ class AdminController extends Controller
 
     public function addProduct()
     {
-        return view('admin.addproduct');
+        $categories = Category::all();
+        $suppliers = Supplier::all();
+        return view('admin.addproduct', compact('categories','suppliers'));
     }
 }
