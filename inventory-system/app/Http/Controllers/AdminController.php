@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Supplier;
+use App\Models\Products;
 
 
 class AdminController extends Controller
@@ -98,5 +99,39 @@ class AdminController extends Controller
         $categories = Category::all();
         $suppliers = Supplier::all();
         return view('admin.addproduct', compact('categories','suppliers'));
+    }
+
+    public function postAddProduct(Request $request)
+    {
+        $product = new Products();
+
+        $image=$request->product_image; // ami.jpg
+        if($image){
+
+            $new_img_name=time().'.'.$image->getClientOriginalExtension();
+            $product->product_image=$new_img_name; // 1234.jpg
+        }
+
+
+        $product->product_name=$request->product_name;
+        $product->product_quantity=$request->product_quantity;
+        $product->product_price=$request->product_price;
+        $product->category_name=$request->category_name;
+        $product->supplier_name=$request->supplier_name;
+
+        $product->save();
+
+        if($image && $product->save())
+            {
+                $request->product_image->move('db_img',$new_img_name);
+            }
+            return redirect()->back()->with('addproduct_message', 'Product Added Successfuly!');
+
+    }
+
+    public function viewProduct()
+    {
+        $products = Products::all();
+        return view('admin.viewproduct', compact('products'));
     }
 }

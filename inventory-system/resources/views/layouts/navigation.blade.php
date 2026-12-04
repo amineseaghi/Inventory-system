@@ -40,6 +40,9 @@
                                 <x-nav-link :href="route('admin.addproduct')" :active="request()->routeIs('admin.addproduct')">
                                     {{ __('Add Product') }}
                                 </x-nav-link>
+                                <x-nav-link :href="route('admin.viewproduct')" :active="request()->routeIs('admin.viewproduct')">
+                                    {{ __('View Product') }}
+                                </x-nav-link>
                             </ul>
                         </div>
 

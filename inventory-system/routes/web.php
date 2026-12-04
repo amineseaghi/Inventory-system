@@ -27,6 +27,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/updatesupplier/{id}', [AdminController::class, 'updateSupplier'])->name('admin.updatesupplier');
     Route::post('/postupdatesupplier/{id}', [AdminController::class, 'postUpdateSupplier'])->name('admin.postupdatesupplier');
     Route::get('/addproduct', [AdminController::class, 'addProduct'])->name('admin.addproduct');
+    Route::post('/postaddproduct', [AdminController::class, 'postAddProduct'])->name('admin.postaddproduct');
+    Route::get('/viewproduct', [AdminController::class, 'viewProduct'])->name('admin.viewproduct');
 
 });
 

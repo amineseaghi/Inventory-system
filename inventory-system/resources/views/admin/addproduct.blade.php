@@ -9,7 +9,12 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <form action="{{route('admin.postaddsupplier')}}" method="POST">
+                    @if (session('addproduct_message'))
+                    <div class="bg bg-gray-800" style="color: white">
+                            {{session('addproduct_message')}}
+                    </div>
+                    @endif
+                    <form action="{{route('admin.postaddproduct')}}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
                             <label for="exampleInputPassword1">Product Image</label>
