@@ -12,23 +12,32 @@
                     <table class="table">
                         <thead>
                             <tr>
+                            <th scope="col">Product Image</th>
+                            <th scope="col">Product Name</th>
+                            <th scope="col">Product Quantity</th>
+                            <th scope="col">Product Price</th>
+                            <th scope="col">Category Name</th>
                             <th scope="col">Supplier Name</th>
-                            <th scope="col">Supplier Contact</th>
-                            <th scope="col">Action</th>
+                            <th scope="col">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($suppliers as $supplier)
+                            @foreach($products as $product)
                             <tr>
-                            <th scope="row">{{$supplier->supplier_name}}</th>
-                            <td>{{$supplier->supplier_contact}}</td>
+                            <th scope="row"><img width="100px" src="{{asset('db_img/'.$product->product_image)}}"
+                                alt="{{$product->product_image}}"></th>
+                            <td>{{$product->product_name}}</td>
+                            <td>{{$product->product_quantity}}</td>
+                            <td>{{$product->product_price}}</td>
+                            <td>{{$product->category_name}}</td>
+                            <td>{{$product->supplier_name}}</td>
                             <td>
                                 <a
-                                href={{route('admin.deletesupplier', $supplier->id)}}
+                                href="{{route('admin.deleteproduct', $product->id)}}"
                                 class="btn btn-danger"
                                 onclick="return confirm('Are you sure ?')">Delete</a>
                                 <a
-                                href={{route('admin.updatesupplier', $supplier->id)}}
+                                href="{{route('admin.updateproduct', $product->id)}}"
                                 class="btn btn-success">Update</a>
                             </td>
                             </tr>
