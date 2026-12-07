@@ -25,6 +25,10 @@
                             <input type="text" class="form-control" name="product_name" placeholder="Enter Product Name">
                         </div>
                         <div class="form-group">
+                            <label for="exampleInputEmail1">Product Description</label>
+                            <textarea type="text" class="form-control" name="product_description">Enter Product Description</textarea>
+                        </div>
+                        <div class="form-group">
                             <label for="exampleInputPassword1">Product Quantity</label>
                             <input type="number" min="1" class="form-control" id="exampleInputPassword1" name="product_quantity" placeholder="Enter Quantity">
                         </div>

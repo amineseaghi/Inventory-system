@@ -14,6 +14,7 @@
                             <tr>
                             <th scope="col">Product Image</th>
                             <th scope="col">Product Name</th>
+                            <th scope="col">Product Description</th>
                             <th scope="col">Product Quantity</th>
                             <th scope="col">Product Price</th>
                             <th scope="col">Category Name</th>
@@ -27,6 +28,7 @@
                             <th scope="row"><img width="100px" src="{{asset('db_img/'.$product->product_image)}}"
                                 alt="{{$product->product_image}}"></th>
                             <td>{{$product->product_name}}</td>
+                            <td>{{$product->product_description}}</td>
                             <td>{{$product->product_quantity}}</td>
                             <td>{{$product->product_price}}</td>
                             <td>{{$product->category_name}}</td>

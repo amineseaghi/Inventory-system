@@ -45,8 +45,11 @@
                                 </x-nav-link>
                             </ul>
                         </div>
-
                     </div>
+
+                    <x-nav-link :href="route('admin.vieworders')" :active="request()->routeIs('admin.vieworders')">
+                        {{ __('Orders') }}
+                    </x-nav-link>
                 </div>
             </div>
 

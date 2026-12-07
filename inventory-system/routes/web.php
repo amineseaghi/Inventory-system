@@ -32,6 +32,11 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/deleteproduct/{id}', [AdminController::class, 'deleteProduct'])->name('admin.deleteproduct');
     Route::get('/updateproduct/{id}', [AdminController::class, 'updateProduct'])->name('admin.updateproduct');
     Route::post('/postupdateproduct/{id}', [AdminController::class, 'postUpdateProduct'])->name('admin.postupdateproduct');
+    Route::get('/orders', [AdminController::class, 'viewOrders'])->name('admin.vieworders');
+    Route::get('/postorder/{id}', [AdminController::class, 'postOrders'])->name('admin.postorder');
+    Route::post('/updatequantity/{id}', [AdminController::class, 'updateQuantity'])->name('admin.updatequantity');
+    Route::get('/removeorder/{id}', [AdminController::class, 'removeOrder'])->name('admin.removeorder');
+
 
 
 });

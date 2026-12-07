@@ -29,6 +29,10 @@
                             <input type="text" class="form-control" name="product_name" value="{{$product->product_name}}">
                         </div>
                         <div class="form-group">
+                            <label for="exampleInputEmail1">Product Description</label>
+                            <textarea type="text" class="form-control" name="product_description">{{$product->product_description}}</textarea>
+                        </div>
+                        <div class="form-group">
                             <label for="exampleInputPassword1">Product Quantity</label>
                             <input type="number" min="1" class="form-control" id="exampleInputPassword1" name="product_quantity" value="{{$product->product_quantity}}">
                         </div>
